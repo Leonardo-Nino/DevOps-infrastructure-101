@@ -1,11 +1,11 @@
 # Infrastructure Insight 🧐
 
-
 ## Phase 1: Prepare Servers for Containerization
 
 ### Install Docker on All Servers
-```
-bash
+
+```bash
+
 # Connect to each server
 ssh devops@<server-ip>  # Using your secured SSH connection
 
@@ -37,8 +37,9 @@ sudo docker run hello-world
 ```
 
 ### Configure User Permissions
-```
-bash
+
+```bash
+
 # Add devops user to docker group
 sudo usermod -aG docker devops
 
@@ -48,7 +49,9 @@ newgrp docker
 # Verify docker commands work without sudo
 docker run hello-world
 ```
+
 ### Set up Docker to use your existing network infrastructure
+
 ```
 bash
 # Create a custom Docker network for your applications
@@ -56,5 +59,3 @@ docker network create --driver bridge app-network
 # Verify network creation
 docker network ls
 ```
-
-

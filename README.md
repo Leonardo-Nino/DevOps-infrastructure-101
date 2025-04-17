@@ -52,8 +52,8 @@ docker run hello-world
 
 ### Set up Docker to use your existing network infrastructure
 
-```
-bash
+```bash
+
 # Create a custom Docker network for your applications
 docker network create --driver bridge app-network
 # Verify network creation

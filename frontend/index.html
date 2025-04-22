@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Monitoring Dashboard</h1>
+            <p>Server Diagnostic System</p>
+        </header>
+        <div class="info-card">
+            <h2>Server Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span>Hostname:</span>
+                    <span id="hostname">Loading...</span>
+                </div>
+                <div class="info-item">
+                    <span>Operating System:</span>
+                    <span id="os-type">Loading...</span>
+                </div>
+                <div class="info-item">
+                    <span>Architecture:</span>
+                    <span id="architecture">Loading...</span>
+                </div>
+                <div class="info-item">
+                    <span>CPU Cores:</span>
+                    <span id="cpu-cores">Loading...</span>
+                </div>
+                <div class="info-item">
+                    <span>Responding Server:</span>
+                    <span id="responding-server">Loading...</span>
+                </div>
+            </div>
+        </div>
+        <div class="metrics-container">
+            <div class="metric-card">
+                <h2>CPU</h2>
+                <div class="progress-bar">
+                    <div id="cpu-bar" class="progress"></div>
+                </div>
+                <p id="cpu-value">0%</p>
+            </div>
+            <div class="metric-card">
+                <h2>Memory</h2>
+                <div class="progress-bar">
+                    <div id="memory-bar" class="progress"></div>
+                </div>
+                <p id="memory-value">0%</p>
+                <div class="memory-details">
+                    <p>Total: <span id="memory-total">Loading...</span></p>
+                    <p>Used: <span id="memory-used">Loading...</span></p>
+                    <p>Free: <span id="memory-free">Loading...</span></p>
+                </div>
+            </div>
+            <div class="metric-card">
+                <h2>Disk</h2>
+                <div class="progress-bar">
+                    <div id="disk-bar" class="progress"></div>
+                </div>
+                <p id="disk-value">0%</p>
+                <div class="disk-details">
+                    <p>Total: <span id="disk-total">Loading...</span></p>
+                    <p>Used: <span id="disk-used">Loading...</span></p>
+                    <p>Free: <span id="disk-free">Loading...</span></p>
+                </div>
+            </div>
+        </div>
+        <button id="refresh-btn">Refresh Data</button>
+        <p id="update-time">Last update: Never</p>
+        <footer>
+            <p>Server Sorcery 101 - Infrastructure Monitoring</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

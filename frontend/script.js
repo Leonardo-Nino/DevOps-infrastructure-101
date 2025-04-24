@@ -1,5 +1,5 @@
 // Configuration
-const API_URL = 'http://localhost:8080/metrics'       //'http://192.168.33.20:8080/metrics';
+const API_URL = 'http://192.168.33.20:8080/metrics'
 const REFRESH_INTERVAL = 30000; // 30 seconds
 
 // DOM Elements

@@ -21,7 +21,7 @@ RUN apk --no-cache add ca-certificates
 COPY --from=builder /app/server /app/server
 
 # Expose the port 
-EXPOSE 8080
+EXPOSE 8000
 
 #run command
 CMD ["/app/server"]

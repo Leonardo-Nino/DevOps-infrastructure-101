@@ -16,6 +16,7 @@ const elements = {
     cpuValue: document.getElementById('cpu-value'),
 
     // Memory
+    memoryValue: document.getElementById('memory-value'),
     memoryBar: document.getElementById('memory-bar'),
     memoryTotal: document.getElementById('memory-total'),
     memoryUsed: document.getElementById('memory-used'),

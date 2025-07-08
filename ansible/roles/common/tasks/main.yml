@@ -1,0 +1,159 @@
+- name: Ensure devops user exists
+  user:
+    name: devops
+    groups: sudo
+    append: yes
+    shell: /bin/bash
+    create_home: true
+- name: set authorized key for devops user
+  authorized_key:
+    user: devops
+    state: present
+    key: "{{ lookup('file', playbook_dir ~ '/../keys/shared-vagrant-key.pub') }}"
+
+- name: Copy private key to devops for intra-vm SSH
+  copy:
+    src: "{{ playbook_dir }}/../keys/shared-vagrant-key"
+    dest: /home/devops/.ssh/id_ed25519
+    owner: devops
+    group: devops
+    mode: "0600"
+
+- name: Copy public key to devops
+  copy:
+    src: "{{ playbook_dir }}/../keys/shared-vagrant-key.pub"
+    dest: /home/devops/.ssh/id_ed25519.pub
+    owner: devops
+    group: devops
+    mode: "0644"
+
+- name: Create SSH config for devops to use intra-vm keys and skip host checks
+  copy:
+    dest: /home/devops/.ssh/config
+    content: |
+      Host 10.20.30.*
+          User devops
+          IdentityFile ~/.ssh/id_ed25519
+          IdentitiesOnly yes
+          StrictHostKeyChecking no
+          UserKnownHostsFile /dev/null
+    owner: devops
+    group: devops
+    mode: "0600"
+
+- name: Set secure mask in bachrc
+  lineinfile:
+    path: /home/devops/.bashrc
+    line: "umask 027"
+    owner: devops
+    group: devops
+
+- name: Harden SSH configuration
+  lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^{{ item.key }}"
+    line: "{{ item.key }} {{ item.value }}"
+    backup: yes
+  loop:
+    - { key: "PermitRootLogin", value: "no" }
+    - { key: "PasswordAuthentication", value: "no" }
+    - { key: "ChallengeResponseAuthentication", value: "no" }
+    - { key: "AllowUsers", value: "devops" }
+    - { key: "PermitEmptyPasswords", value: "no" }
+    - { key: "StrictModes", value: "yes" }
+    - { key: "PubkeyAuthentication", value: "yes" }
+    - { key: "Protocol", value: "2" }
+    - { key: "MaxAuthTries", value: "4" }
+    - { key: "ClientAliveInterval", value: "300" }
+    - { key: "ClientAliveCountMax", value: "2" }
+
+- name: Restart SSH service
+  service:
+    name: sshd
+    state: restarted
+    enabled: yes
+
+- name: Set up UFW rules
+  block:
+    - name: Install UFW
+      apt:
+        name: ufw
+        state: present
+
+- name: default deny incoming
+  ufw:
+    direction: incoming
+    policy: deny
+
+- name: default allow outgoing
+  ufw:
+    direction: outgoing
+    policy: allow
+
+- name: allow SSH
+  ufw:
+    rule: allow
+    port: 22
+
+- name: Check UFW status
+  command: ufw status
+  register: ufw_status
+
+- name: Enable UFW if not active
+  command: ufw --force enable
+  when: "'Status: inactive' in ufw_status.stdout"
+
+- name: Install auto security updates
+  apt:
+    name:
+      - unattended-upgrades
+      - apt-listchanges
+    state: present
+    update_cache: yes
+
+#- name: Reconfigure unattended-upgrades
+# command: dpkg-reconfigure -f noninteractive unattended-upgrades
+
+- name: Install git
+  apt:
+    name:
+      - git
+      - apt-transport-https
+      - ca-certificates
+      - curl
+      - software-properties-common
+      - gnupg
+      - gpg
+    state: present
+    update_cache: yes
+
+- name: Add Docker GPG key
+  shell: curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+  args:
+    creates: /usr/share/keyrings/docker-archive-keyring.gpg
+
+- name: Add Docker repository
+  apt_repository:
+    repo: "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+    filename: docker
+    state: present
+- name: Install Docker packages
+  apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+    state: present
+    update_cache: yes
+
+- name: Add devops user to Docker group
+  user:
+    name: devops
+    group: docker
+    append: yes
+
+- name: Create network for docker containers
+  shell: docker network create app-network
+  register: network_output
+  failed_when: "'already exists' not in network_output.stderr and network_output.rc != 0"
+  changed_when: "'already exists' not in network_output.stderr"

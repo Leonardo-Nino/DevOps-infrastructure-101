@@ -1,3 +1,4 @@
+---
 - name: Install Java 17 (required for latest Jenkins LTS)
   apt:
     name: openjdk-17-jdk
@@ -51,6 +52,24 @@
     port: 8090
     proto: tcp
 
+- name: Ensure Ansible is installed
+  apt:
+    name: ansible
+    state: present
+    update_cache: yes
+
+- name: Ensure community.docker collection is installed
+  ansible.builtin.command: ansible-galaxy collection install community.docker --force
+  changed_when: false
+
+- name: Ensure shared-vagrant-key has correct permissions
+  file:
+    path: "{{ playbook_dir }}/../../ansible/keys/shared-vagrant-key"
+    mode: '0600'
+    owner: devops
+    group: devops
+  when: ansible_facts['os_family'] == 'Debian'
+
 - name: Wait for Jenkins to be available on port 8090
   wait_for:
     host: 127.0.0.1
@@ -70,3 +89,4 @@
 - name: Show Jenkins initial admin password
   debug:
     msg: "Initial Jenkins password: {{ jenkins_password.stdout }}"
+

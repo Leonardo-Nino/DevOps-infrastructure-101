@@ -40,7 +40,7 @@ pipeline {
         withCredentials([string(credentialsId: 'discord-webhook-url', variable: 'WEBHOOK')]) {
           sh """
           curl -X POST -H 'Content-Type: application/json' \
-          -d '{ "content": ":rocket: Deploy SUCCESS on appserver Pipeline name: ${env.JOB_NAME}.Build number: #${env.BUILD_NUMBER}.Branch name: ${env.GIT_BRANCH}.SHA commit: ${env.GIT_COMMIT}" }' \
+          -d '{ "content": ":rocket: Deploy SUCCESS on appserver. Pipeline name: ${env.JOB_NAME}.Build number: ${env.BUILD_NUMBER} .Branch name: ${env.GIT_BRANCH} .SHA commit: ${env.GIT_COMMIT}" }' \
           "$WEBHOOK"
           """
         }
@@ -51,7 +51,7 @@ pipeline {
         withCredentials([string(credentialsId: 'discord-webhook-url', variable: 'WEBHOOK')]) {
           sh """
           curl -X POST -H 'Content-Type: application/json' \
-          -d '{ "content": ":x: Deploy FAILED on appserver ${env.JOB_NAME} #${env.BUILD_NUMBER}.Branch name: ${env.BRANCH_NAME}.SHA commit: ${env.GIT_COMMIT}" }' \
+          -d '{ "content": ":x: Deploy FAILED on appserver. Pipeline name: ${env.JOB_NAME}.Build number: ${env.BUILD_NUMBER} .Branch name: ${env.GIT_BRANCH} .SHA commit: ${env.GIT_COMMIT}" }' \
           "$WEBHOOK"
           """
         }

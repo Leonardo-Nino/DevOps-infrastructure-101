@@ -21,12 +21,6 @@ pipeline {
       }
     }
 
-    stage('Install Ansible collection') {
-      steps {
-        sh 'ansible-galaxy collection install community.docker --force'
-      }
-    }
-
     stage('Run Ansible Playbook for appserver') {
       steps {
         sh 'ansible-playbook -i ansible/inventories/vms/hosts.ini ansible/playbooks/setup.yml -l appserver'
@@ -39,8 +33,8 @@ pipeline {
       script {
         withCredentials([string(credentialsId: 'discord-webhook-url', variable: 'WEBHOOK')]) {
           sh """
-          curl -X POST -H 'Content-Type: application/json' \
-          -d '{ "content": ":rocket: Deploy SUCCESS on appserver. Pipeline name: ${env.JOB_NAME}  .Build number: ${env.BUILD_NUMBER} .Branch name: ${env.GIT_BRANCH} .SHA commit: ${env.GIT_COMMIT}" }' \
+          curl -X POST -H 'Content-Type: application/json' \\
+          -d '{ "content": ":rocket: Deploy SUCCESS on appserver.\\nPipeline name: ${env.JOB_NAME}  .\\nBuild number: ${env.BUILD_NUMBER} .\\nBranch name: ${env.GIT_BRANCH} .\\nCommit: ${env.GIT_COMMIT}" }' \\
           "$WEBHOOK"
           """
         }

@@ -111,8 +111,8 @@
     state: present
     update_cache: yes
 
-#- name: Reconfigure unattended-upgrades
-# command: dpkg-reconfigure -f noninteractive unattended-upgrades
+- name: Reconfigure unattended-upgrades
+  command: dpkg-reconfigure -f noninteractive unattended-upgrades
 
 - name: Install git
   apt:

@@ -44,8 +44,8 @@ pipeline {
       script {
         withCredentials([string(credentialsId: 'discord-webhook-url', variable: 'WEBHOOK')]) {
           sh """
-          curl -X POST -H 'Content-Type: application/json' \
-          -d '{ "content": ":x: Deploy FAILED on appserver. Pipeline name: ${env.JOB_NAME}.Build number: ${env.BUILD_NUMBER} .Branch name: ${env.GIT_BRANCH} .SHA commit: ${env.GIT_COMMIT}" }' \
+          curl -X POST -H 'Content-Type: application/json' \\
+          -d '{ "content": ":x: Deploy FAILED on appserver.\\nPipeline name: ${env.JOB_NAME}.\\nBuild number: ${env.BUILD_NUMBER} .\\nBranch name: ${env.GIT_BRANCH} .\\Commit: ${env.GIT_COMMIT}" }' \\
           "$WEBHOOK"
           """
         }

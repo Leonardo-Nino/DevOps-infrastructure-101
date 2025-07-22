@@ -3,7 +3,6 @@
   become: true
   roles:
     - common
-    - netdata
 
 - name: Deploy backend
   hosts: appserver
@@ -16,11 +15,13 @@
   become: true
   roles:
     - webserver
+
 - name: Configure load balancer
   hosts: loadbalancer
   become: true
   roles:
     - loadbalancer
+    - netdata
 
 - name: Configure Jenkins
   hosts: jenkins

@@ -2,7 +2,7 @@ pipeline {
   agent any
 
   environment {
-    PATH = "$HOME/.local/bin:$PATH"
+    PATH = "$HOME/.local/pipx/venvs/ansible/bin:$HOME/.local/bin:$PATH"
     ANSIBLE_ROLES_PATH = "ansible/roles"
     ANSIBLE_SSH_CONTROL_PATH_DIR = "/tmp/.ansible-${env.USER}"
   }

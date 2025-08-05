@@ -2,6 +2,7 @@ package main
 
 import (
 	"infra/handlers"
+	"infra/services"
 	"log"
 	"net/http"
 
@@ -9,8 +10,12 @@ import (
 )
 
 func main() {
+
+	services.StartMetricsCollector()
+
 	r := mux.NewRouter()
 	r.HandleFunc("/metrics", handlers.MetricsHandler).Methods("GET")
+	r.HandleFunc("/prometheus", handlers.Prometheus).Methods("GET")
 	port := "8000"
 	log.Printf("Starting server on port %s", port)
 	if err := http.ListenAndServe(":"+port, r); err != nil {
@@ -18,5 +23,3 @@ func main() {
 	}
 
 }
-
-// This change is to test jenkins pipeline

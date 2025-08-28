@@ -14,6 +14,8 @@ func main() {
 	services.StartMetricsCollector()
 
 	r := mux.NewRouter()
+
+	// Apply the metrics middleware to all routes
 	r.Use(handlers.MetricsMiddleware)
 
 	r.HandleFunc("/metrics", handlers.MetricsHandler).Methods("GET")

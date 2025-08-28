@@ -33,11 +33,11 @@ var (
 		Help: "Number of currently active goroutines",
 	})
 
-	HttpDuration = promauto.NewHistogram(prometheus.HistogramOpts{
+	HttpDuration = promauto.NewHistogramVec(prometheus.HistogramOpts{
 		Name:    "http_request_duration_seconds",
 		Help:    "Duration of HTTP requests.",
 		Buckets: prometheus.DefBuckets,
-	})
+	}, []string{"path", "method", "status"})
 
 	HttpRequiestsTotal = promauto.NewCounterVec(prometheus.CounterOpts{
 		Name: "http_requests_total",

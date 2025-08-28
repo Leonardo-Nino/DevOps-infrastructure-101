@@ -29,7 +29,7 @@ func MetricsMiddleware(next http.Handler) http.Handler {
 		statusCode := strconv.Itoa(recorder.status)
 
 		// Observe duration
-		services.HttpDuration.Observe(duration)
+		services.HttpDuration.WithLabelValues(r.URL.Path, r.Method, statusCode).Observe(duration)
 
 		// Count request
 		services.HttpRequiestsTotal.WithLabelValues(r.URL.Path, r.Method, statusCode).Inc()

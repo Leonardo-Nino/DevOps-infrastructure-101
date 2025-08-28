@@ -14,6 +14,8 @@ func main() {
 	services.StartMetricsCollector()
 
 	r := mux.NewRouter()
+	r.Use(handlers.MetricsMiddleware)
+
 	r.HandleFunc("/metrics", handlers.MetricsHandler).Methods("GET")
 	r.HandleFunc("/prometheus", handlers.Prometheus).Methods("GET")
 	port := "8000"

@@ -32,6 +32,17 @@ var (
 		Name: "custom_goroutines_total",
 		Help: "Number of currently active goroutines",
 	})
+
+	HttpDuration = promauto.NewHistogram(prometheus.HistogramOpts{
+		Name:    "http_request_duration_seconds",
+		Help:    "Duration of HTTP requests.",
+		Buckets: prometheus.DefBuckets,
+	})
+
+	HttpRequiestsTotal = promauto.NewCounterVec(prometheus.CounterOpts{
+		Name: "http_requests_total",
+		Help: "Total number of HTTP requests",
+	}, []string{"path", "method", "status"})
 )
 
 func StartMetricsCollector() {

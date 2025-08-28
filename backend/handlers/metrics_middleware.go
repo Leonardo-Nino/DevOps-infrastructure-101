@@ -2,6 +2,7 @@ package handlers
 
 import (
 	services "infra/services"
+	"log"
 	"net/http"
 	"strconv"
 	"time"
@@ -33,5 +34,7 @@ func MetricsMiddleware(next http.Handler) http.Handler {
 
 		// Count request
 		services.HttpRequestsTotal.WithLabelValues(r.URL.Path, r.Method, statusCode).Inc()
+
+		log.Printf("Request: %s %s -> %d (%.4fs)", r.Method, r.URL.Path, recorder.status, duration)
 	})
 }

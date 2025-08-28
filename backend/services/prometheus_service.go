@@ -45,6 +45,15 @@ var (
 	}, []string{"path", "method", "status"})
 )
 
+func InitMetrics() {
+	log.Println("Initializing Prometheus metrics...")
+
+	prometheus.MustRegister(HttpDuration)
+	prometheus.MustRegister(HttpRequestsTotal)
+
+	log.Println("Metrics initialized successfully")
+}
+
 func StartMetricsCollector() {
 	go func() {
 		for {

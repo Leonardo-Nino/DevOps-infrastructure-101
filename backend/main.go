@@ -11,6 +11,7 @@ import (
 
 func main() {
 
+	services.InitMetrics()
 	services.StartMetricsCollector()
 
 	r := mux.NewRouter()

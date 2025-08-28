@@ -20,6 +20,7 @@ func MetricsHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Set content type
 	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
 	encoder := json.NewEncoder(w)
 	encoder.SetIndent("", "  ") // Pretty print the JSON
 	if err := encoder.Encode(sysInfo); err != nil {

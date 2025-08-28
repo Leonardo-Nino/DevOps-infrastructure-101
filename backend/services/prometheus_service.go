@@ -48,6 +48,10 @@ var (
 func StartMetricsCollector() {
 	go func() {
 		for {
+
+			HttpRequiestsTotal.WithLabelValues("/test", "GET", "200").Inc()
+			HttpDuration.WithLabelValues("/test", "GET", "200").Observe(0.01)
+
 			cpuPercent, err := cpu.Percent(0, false)
 			if err != nil {
 				log.Printf("Error getting CPU usage: %v", err)

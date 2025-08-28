@@ -39,7 +39,7 @@ var (
 		Buckets: prometheus.DefBuckets,
 	}, []string{"path", "method", "status"})
 
-	HttpRequiestsTotal = promauto.NewCounterVec(prometheus.CounterOpts{
+	HttpRequestsTotal = promauto.NewCounterVec(prometheus.CounterOpts{
 		Name: "http_requests_total",
 		Help: "Total number of HTTP requests",
 	}, []string{"path", "method", "status"})
@@ -49,7 +49,7 @@ func StartMetricsCollector() {
 	go func() {
 		for {
 
-			HttpRequiestsTotal.WithLabelValues("/test", "GET", "200").Inc()
+			HttpRequestsTotal.WithLabelValues("/test", "GET", "200").Inc()
 			HttpDuration.WithLabelValues("/test", "GET", "200").Observe(0.01)
 
 			cpuPercent, err := cpu.Percent(0, false)

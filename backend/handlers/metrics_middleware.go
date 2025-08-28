@@ -32,6 +32,6 @@ func MetricsMiddleware(next http.Handler) http.Handler {
 		services.HttpDuration.WithLabelValues(r.URL.Path, r.Method, statusCode).Observe(duration)
 
 		// Count request
-		services.HttpRequiestsTotal.WithLabelValues(r.URL.Path, r.Method, statusCode).Inc()
+		services.HttpRequestsTotal.WithLabelValues(r.URL.Path, r.Method, statusCode).Inc()
 	})
 }

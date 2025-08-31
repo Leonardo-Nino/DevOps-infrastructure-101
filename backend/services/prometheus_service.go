@@ -45,16 +45,23 @@ var (
 	}, []string{"path", "method", "status"})
 )
 
-func InitMetrics() {
-	log.Println("Initializing Prometheus metrics...")
+// Prime ensures these metric families exist on first scrape.
+func primeHTTPMetrics() {
+	// Create series for a couple of common label-sets with zero values.
+	HttpRequestsTotal.WithLabelValues("/metrics", "GET", "200").Add(0)
+	HttpRequestsTotal.WithLabelValues("/prometheus", "GET", "200").Add(0)
 
-	prometheus.MustRegister(HttpDuration)
-	prometheus.MustRegister(HttpRequestsTotal)
-
-	log.Println("Metrics initialized successfully")
+	// For a histogram, Observe(0) creates the series. (Or a tiny value.)
+	HttpDuration.WithLabelValues("/metrics", "GET", "200").Observe(0)
+	HttpDuration.WithLabelValues("/prometheus", "GET", "200").Observe(0)
 }
 
 func StartMetricsCollector() {
+
+	// Prime once at startup
+	primeHTTPMetrics()
+
+	// Start a background goroutine to update metrics periodically
 	go func() {
 		for {
 

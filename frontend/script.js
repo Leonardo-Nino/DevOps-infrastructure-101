@@ -1,5 +1,5 @@
 // Configuration
-const API_URL = 'http://10.20.30.20:8000/metrics'
+const API_URL = 'http://localhost:8000/metrics'
 const REFRESH_INTERVAL = 10000; // 10 seconds
 
 // DOM Elements

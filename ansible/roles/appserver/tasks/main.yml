@@ -28,8 +28,10 @@
   community.docker.docker_compose_v2:
     project_src: /home/devops/infrastructure-insight/backend
     project_name: backend
-    state: present         # hace 'docker compose up -d'
+    state: present
+    recreate: auto        
+    build: always          # hace 'docker compose up -d'
     pull: always
     remove_orphans: true
-    restarted: true        # reinicia si hay cambios
+    restarted: true       
   become: true

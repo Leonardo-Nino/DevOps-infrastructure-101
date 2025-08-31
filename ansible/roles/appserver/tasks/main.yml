@@ -15,8 +15,22 @@
   become: true
   become_user: devops
 
-- name: Run  backend conteiner with Docker compose
+# (Opcional) solo si cambió el repo, bajamos y subimos
+- name: Docker compose down (clean)
   community.docker.docker_compose_v2:
     project_src: /home/devops/infrastructure-insight/backend
-    state: present
+    project_name: backend
+    state: absent          # hace 'docker compose down'
+    remove_orphans: true
+  when: repo.changed
+  become: true
+
+- name: Docker compose up (recreate on changes)
+  community.docker.docker_compose_v2:
+    project_src: /home/devops/infrastructure-insight/backend
+    project_name: backend
+    state: present         # hace 'docker compose up -d'
+    pull: always
+    remove_orphans: true
+    restarted: true        # reinicia si hay cambios
   become: true

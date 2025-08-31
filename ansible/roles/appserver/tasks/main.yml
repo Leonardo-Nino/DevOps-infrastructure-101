@@ -32,6 +32,5 @@
     recreate: auto        
     build: always          # hace 'docker compose up -d'
     pull: always
-    remove_orphans: true
-    restarted: true       
+    remove_orphans: true 
   become: true

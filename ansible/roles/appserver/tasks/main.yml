@@ -22,7 +22,6 @@
     project_name: backend
     state: absent          # hace 'docker compose down'
     remove_orphans: true
-  when: repo.changed
   become: true
 
 - name: Docker compose up (recreate on changes)

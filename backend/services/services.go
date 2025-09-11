@@ -3,6 +3,7 @@ package services
 import (
 	"fmt"
 	"infra/models"
+	"log"
 	"os"
 	"runtime"
 
@@ -16,6 +17,7 @@ func GetSystemInfo() (*models.SytemInfo, error) {
 	//host name
 	hostName, err := os.Hostname()
 	if err != nil {
+		log.Printf("failed to get hostname: %v", err)
 		return nil, fmt.Errorf("failed to get hostname: %v", err)
 	}
 	//host info

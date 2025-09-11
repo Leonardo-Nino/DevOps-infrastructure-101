@@ -21,6 +21,7 @@ func main() {
 	r.HandleFunc("/metrics", handlers.MetricsHandler).Methods("GET")
 	r.HandleFunc("/prometheus", handlers.Prometheus).Methods("GET")
 	port := "8000"
+	log.Println("Routes: /metrics (JSON system info), /prometheus (Prometheus format)")
 	log.Printf("Starting server on port %s", port)
 	if err := http.ListenAndServe(":"+port, r); err != nil {
 		log.Fatalf("Error starting server: %v", err)

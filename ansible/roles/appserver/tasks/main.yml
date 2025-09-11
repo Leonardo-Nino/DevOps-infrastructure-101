@@ -15,22 +15,20 @@
   become: true
   become_user: devops
 
-# (Opcional) solo si cambió el repo, bajamos y subimos
-- name: Docker compose down (clean)
+
+- name: Tear down old backend container and remove images
   community.docker.docker_compose_v2:
     project_src: /home/devops/infrastructure-insight/backend
-    project_name: backend
-    state: absent          # hace 'docker compose down'
-    remove_orphans: true
+    state: absent
+    remove_images: all # elimina imágenes de la app
+    remove_volumes: false # true si quieres limpiar volúmenes también
   become: true
 
-- name: Docker compose up (recreate on changes)
+- name: Rebuild and run backend container
   community.docker.docker_compose_v2:
     project_src: /home/devops/infrastructure-insight/backend
-    project_name: backend
     state: present
-    recreate: auto        
-    build: always          # hace 'docker compose up -d'
-    pull: always
-    remove_orphans: true 
+    build: always # fuerza el build de la imagen
+    recreate: always # siempre recrea el contenedor
+    remove_orphans: true # limpia si quedó algo viejo
   become: true

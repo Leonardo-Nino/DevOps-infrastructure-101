@@ -43,7 +43,6 @@ func MetricsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// ✅ log siempre la respuesta OK
-	log.Printf("Request: %s %s -> %d (duration: %.4fs)",
-		r.Method, r.URL.Path, status, time.Since(start).Seconds())
+	log.Printf("Request: %s %s from %s -> %d (duration: %.4fs)",
+		r.Method, r.URL.Path, r.RemoteAddr, status, time.Since(start).Seconds())
 }

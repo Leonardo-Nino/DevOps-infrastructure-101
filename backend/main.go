@@ -20,6 +20,12 @@ func main() {
 
 	r.HandleFunc("/metrics", handlers.MetricsHandler).Methods("GET")
 	r.HandleFunc("/prometheus", handlers.Prometheus).Methods("GET")
+
+	r.NotFoundHandler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "endpoint not found", http.StatusNotFound)
+		log.Printf("Request: %s %s -> %d (duration: 0s)",
+			r.Method, r.URL.Path, http.StatusNotFound)
+	})
 	port := "8000"
 	log.Println("Routes: /metrics (JSON system info), /prometheus (Prometheus format)")
 	log.Printf("Starting server on port %s", port)

@@ -17,8 +17,8 @@ func MetricsHandler(w http.ResponseWriter, r *http.Request) {
 		status := http.StatusInternalServerError
 		http.Error(w, "Failed to get system info", status)
 
-		log.Printf("Request: %s %s -> %d (error: %v, duration: %.4fs)",
-			r.Method, r.URL.Path, status, err, time.Since(start).Seconds())
+		log.Printf("Request: %s %s from %s -> %d (error: %v, duration: %.4fs)",
+			r.Method, r.URL.Path, r.RemoteAddr, status, err, time.Since(start).Seconds())
 		return
 	}
 
@@ -38,8 +38,8 @@ func MetricsHandler(w http.ResponseWriter, r *http.Request) {
 		status = http.StatusInternalServerError
 		http.Error(w, fmt.Sprintf("Failed to encode response: %v", err), status)
 
-		log.Printf("Request: %s %s -> %d (error: %v, duration: %.4fs)",
-			r.Method, r.URL.Path, status, err, time.Since(start).Seconds())
+		log.Printf("Request: %s %s from %s -> %d (error: %v, duration: %.4fs)",
+			r.Method, r.URL.Path, r.RemoteAddr, status, err, time.Since(start).Seconds())
 		return
 	}
 

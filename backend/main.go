@@ -11,7 +11,6 @@ import (
 
 func main() {
 
-	status := http.StatusOK
 	services.StartMetricsCollector()
 
 	r := mux.NewRouter()
@@ -25,7 +24,7 @@ func main() {
 	r.NotFoundHandler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "endpoint not found", http.StatusNotFound)
 		log.Printf("Request: %s %s from %s -> %d (duration: %.4fs)",
-			r.Method, r.URL.Path, r.RemoteAddr, status, 0.0000)
+			r.Method, r.URL.Path, r.RemoteAddr, http.StatusNotFound, 0.0)
 	})
 	port := "8000"
 	log.Println("Routes: /metrics (JSON system info), /prometheus (Prometheus format)")

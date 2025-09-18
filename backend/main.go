@@ -29,7 +29,7 @@ func main() {
 
 	r.NotFoundHandler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "endpoint not found", http.StatusNotFound)
-		errorLog.Printf("Request: %s %s from %s -> %d (duration: %.4fs)",
+		errorLog.Printf("Request: %s %s from %s -> %d (duration: %.4f)",
 			r.Method, r.URL.Path, r.RemoteAddr, http.StatusNotFound, 0.0)
 	})
 	port := "8000"

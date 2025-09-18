@@ -6,18 +6,24 @@ import (
 	"infra/services"
 	"log"
 	"net/http"
+	"os"
 	"time"
 )
 
 func MetricsHandler(w http.ResponseWriter, r *http.Request) {
 	start := time.Now()
 
+	infoLog := log.New(os.Stdout, "", 0)
+	errorLog := log.New(os.Stderr, "", 0)
+
+	//errorLog := log.New(os.Stderr, "ERROR:" ---> text , log.LstdFlags .---> timestamp)
+
 	sysInfo, err := services.GetSystemInfo()
 	if err != nil {
 		status := http.StatusInternalServerError
 		http.Error(w, "Failed to get system info", status)
 
-		log.Printf("Request: %s %s from %s -> %d (error: %v, duration: %.4fs)",
+		errorLog.Printf("Request: %s %s from %s -> %d (error: %v, duration: %.4fs)",
 			r.Method, r.URL.Path, r.RemoteAddr, status, err, time.Since(start).Seconds())
 		return
 	}
@@ -38,11 +44,11 @@ func MetricsHandler(w http.ResponseWriter, r *http.Request) {
 		status = http.StatusInternalServerError
 		http.Error(w, fmt.Sprintf("Failed to encode response: %v", err), status)
 
-		log.Printf("Request: %s %s from %s -> %d (error: %v, duration: %.4fs)",
+		errorLog.Printf("Request: %s %s from %s -> %d (error: %v, duration: %.4fs)",
 			r.Method, r.URL.Path, r.RemoteAddr, status, err, time.Since(start).Seconds())
 		return
 	}
 
-	log.Printf("Request: %s %s from %s -> %d (duration: %.4fs)",
+	infoLog.Printf("Request: %s %s from %s -> %d (duration: %.4fs)",
 		r.Method, r.URL.Path, r.RemoteAddr, status, time.Since(start).Seconds())
 }

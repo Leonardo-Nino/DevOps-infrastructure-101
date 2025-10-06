@@ -9,6 +9,7 @@ services:
     restart: unless-stopped
     networks:
       - app-network
+    mem_limit: 300m  
 
 networks:
   app-network:
